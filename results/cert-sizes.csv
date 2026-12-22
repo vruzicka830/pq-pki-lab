@@ -1,0 +1,17 @@
+profile,tier,key_algorithm,cert_der_bytes,spki_der_bytes,signed_by,signature_bytes
+rsa,leaf,RSA-2048,927,294,sha256WithRSAEncryption,256
+rsa,issuing,RSA-2048,1175,294,sha256WithRSAEncryption,512
+rsa,root,RSA-4096,1342,550,sha256WithRSAEncryption,512
+rsa,chain,,2102,,,
+ecdsa,leaf,ECDSA-P-256,568,91,ecdsa-with-SHA384,104
+ecdsa,issuing,ECDSA-P-384,590,120,ecdsa-with-SHA384,103
+ecdsa,root,ECDSA-P-384,498,120,ecdsa-with-SHA384,102
+ecdsa,chain,,1158,,,
+mldsa-a,leaf,ML-DSA-65,5664,1974,ML-DSA-65,3309
+mldsa-a,issuing,ML-DSA-65,6978,1974,ML-DSA-87,4627
+mldsa-a,root,ML-DSA-87,7525,2614,ML-DSA-87,4627
+mldsa-a,chain,,12642,,,
+mldsa-b,leaf,ML-DSA-44,5024,1334,ML-DSA-65,3309
+mldsa-b,issuing,ML-DSA-65,5660,1974,ML-DSA-65,3309
+mldsa-b,root,ML-DSA-65,5567,1974,ML-DSA-65,3309
+mldsa-b,chain,,10684,,,

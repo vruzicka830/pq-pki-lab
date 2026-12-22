@@ -1,0 +1,5 @@
+key,value
+client_mtu,1500
+mss,1448
+client_initcwnd,10
+server_initcwnd,10

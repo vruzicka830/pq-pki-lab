@@ -1,0 +1,31 @@
+location,client,client_version,tls_library,endpoint,port,result,group,certificate,error,request_id,notes
+container,openssl s_client,OpenSSL 3.5.5,OpenSSL 3.5.5,ecdsa,8442,connected,X25519MLKEM768,ECDSA P-256,,,
+container,curl,curl 8.18.0,OpenSSL 3.5.5,ecdsa,8442,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-container-curl-ecdsa,
+container,Python ssl,Python 3.14.4,OpenSSL 3.5.5,ecdsa,8442,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-container-python-ecdsa,group from the nginx access log
+container,Go crypto/tls,go1.26.8,Go crypto/tls,ecdsa,8442,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-container-go-ecdsa,
+container,Java JSSE,Java 25.0.5.1,JSSE,ecdsa,8442,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-container-java-ecdsa,group from the nginx access log
+container,openssl s_client,OpenSSL 3.5.5,OpenSSL 3.5.5,mldsa-a,8443,connected,X25519MLKEM768,ML-DSA-65,,,
+container,curl,curl 8.18.0,OpenSSL 3.5.5,mldsa-a,8443,connected,X25519MLKEM768,ML-DSA-65,,20261221153557-container-curl-mldsa-a,
+container,Python ssl,Python 3.14.4,OpenSSL 3.5.5,mldsa-a,8443,connected,X25519MLKEM768,ML-DSA-65,,20261221153557-container-python-mldsa-a,group from the nginx access log
+container,Go crypto/tls,go1.26.8,Go crypto/tls,mldsa-a,8443,failed,,,remote error: tls: handshake failure,20261221153557-container-go-mldsa-a,
+container,Java JSSE,Java 25.0.5.1,JSSE,mldsa-a,8443,failed,,,SSLHandshakeException: (handshake_failure) Received fatal alert: handshake_failure,20261221153557-container-java-mldsa-a,
+container,openssl s_client,OpenSSL 3.5.5,OpenSSL 3.5.5,dual,8445,connected,X25519MLKEM768,ML-DSA-65,,,
+container,curl,curl 8.18.0,OpenSSL 3.5.5,dual,8445,connected,X25519MLKEM768,ML-DSA-65,,20261221153557-container-curl-dual,
+container,Python ssl,Python 3.14.4,OpenSSL 3.5.5,dual,8445,connected,X25519MLKEM768,ML-DSA-65,,20261221153557-container-python-dual,group from the nginx access log
+container,Go crypto/tls,go1.26.8,Go crypto/tls,dual,8445,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-container-go-dual,
+container,Java JSSE,Java 25.0.5.1,JSSE,dual,8445,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-container-java-dual,group from the nginx access log
+host,curl,curl 8.5.0,OpenSSL 3.0.13,ecdsa,8442,connected,X25519,ECDSA P-256,,20261221153557-host-curl-ecdsa,
+host,Python ssl,Python 3.12.3,OpenSSL 3.0.13,ecdsa,8442,connected,X25519,ECDSA P-256,,20261221153557-host-python-ecdsa,group from the nginx access log
+host,Java JSSE,Java 21.0.13.1,JSSE,ecdsa,8442,connected,X25519,ECDSA P-256,,20261221153557-host-java-ecdsa,group from the nginx access log
+host,Chrome,Chrome 159.0.8154.112,BoringSSL,ecdsa,8442,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-host-chrome-ecdsa,"trust came from --ignore-certificate-errors-spki-list, so Chrome skipped chain validation. server signed with ecdsa_secp256r1_sha256"
+host,Firefox,Firefox 161.0,NSS,ecdsa,8442,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-host-firefox-ecdsa,group from the nginx access log
+host,curl,curl 8.5.0,OpenSSL 3.0.13,mldsa-a,8443,failed,,,(35) OpenSSL/3.0.13: error:0A000410:SSL routines::sslv3 alert handshake failure,20261221153557-host-curl-mldsa-a,
+host,Python ssl,Python 3.12.3,OpenSSL 3.0.13,mldsa-a,8443,failed,,,[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] sslv3 alert handshake failure,20261221153557-host-python-mldsa-a,
+host,Java JSSE,Java 21.0.13.1,JSSE,mldsa-a,8443,failed,,,SSLHandshakeException: (handshake_failure) Received fatal alert: handshake_failure,20261221153557-host-java-mldsa-a,
+host,Chrome,Chrome 159.0.8154.112,BoringSSL,mldsa-a,8443,connected,X25519MLKEM768,ML-DSA-65,,20261221153557-host-chrome-mldsa-a,"trust came from --ignore-certificate-errors-spki-list, so Chrome skipped chain validation. server signed with mldsa65"
+host,Firefox,Firefox 161.0,NSS,mldsa-a,8443,failed,,,SSL_ERROR_NO_CYPHER_OVERLAP (-12286),20261221153557-host-firefox-mldsa-a,
+host,curl,curl 8.5.0,OpenSSL 3.0.13,dual,8445,connected,X25519,ECDSA P-256,,20261221153557-host-curl-dual,
+host,Python ssl,Python 3.12.3,OpenSSL 3.0.13,dual,8445,connected,X25519,ECDSA P-256,,20261221153557-host-python-dual,group from the nginx access log
+host,Java JSSE,Java 21.0.13.1,JSSE,dual,8445,connected,X25519,ECDSA P-256,,20261221153557-host-java-dual,group from the nginx access log
+host,Chrome,Chrome 159.0.8154.112,BoringSSL,dual,8445,connected,X25519MLKEM768,ML-DSA-65,,20261221153557-host-chrome-dual,"trust came from --ignore-certificate-errors-spki-list, so Chrome skipped chain validation. server signed with mldsa65"
+host,Firefox,Firefox 161.0,NSS,dual,8445,connected,X25519MLKEM768,ECDSA P-256,,20261221153557-host-firefox-dual,certificate inferred from the signature algorithms Firefox offers. group from the nginx access log

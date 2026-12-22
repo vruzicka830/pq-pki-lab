@@ -1,0 +1,65 @@
+name: pq-pki-lab
+
+x-lab: &lab
+  image: pq-pki-lab:latest
+  build: ./docker
+  init: true
+  # containers run as root; scripts chown their output to these
+  environment:
+    HOST_UID: ${HOST_UID:-1000}
+    HOST_GID: ${HOST_GID:-1000}
+
+services:
+  root-ca:
+    <<: *lab
+    network_mode: none
+    volumes:
+      - root-ca:/ca
+      - ./ca:/lab/ca:ro
+      - ./transfer:/transfer
+    command: sleep infinity
+
+  issuing-ca:
+    <<: *lab
+    networks: [lab]
+    volumes:
+      - issuing-ca:/ca
+      - ./ca:/lab/ca:ro
+      - ./transfer:/transfer
+      - ./pki:/pki
+    command: ["/lab/ca/ca-loop.sh"]
+
+  nginx:
+    <<: *lab
+    networks: [lab]
+    volumes:
+      - server-keys:/keys
+      - ./nginx:/lab/nginx:ro
+      - ./ca:/lab/ca:ro
+      - ./pki:/pki
+    ports:
+      - "127.0.0.1:8080:80"
+      - "127.0.0.1:8441-8445:8441-8445"
+    command: ["/lab/nginx/entrypoint.sh"]
+
+  client:
+    <<: *lab
+    networks: [lab]
+    cap_add: [NET_ADMIN, NET_RAW]
+    volumes:
+      - ./pki:/pki:ro
+      - ./bench:/lab/bench:ro
+      - ./clients:/lab/clients:ro
+      - ./results:/lab/results
+      - ./captures:/lab/captures
+    command: sleep infinity
+
+networks:
+  lab:
+    driver_opts:
+      com.docker.network.driver.mtu: "1500"
+
+volumes:
+  root-ca:
+  issuing-ca:
+  server-keys:

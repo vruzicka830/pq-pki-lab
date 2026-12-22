@@ -1,0 +1,12 @@
+pki/
+transfer/
+captures/
+*.key
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+/docs
+__pycache__/
+results/tables/

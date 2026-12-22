@@ -1,0 +1,46 @@
+# CA_DIR, CA_MD and PROFILE come from the scripts
+
+[ca]
+default_ca = root_ca
+
+[root_ca]
+dir              = $ENV::CA_DIR
+database         = $dir/index.txt
+new_certs_dir    = $dir/newcerts
+certificate      = $dir/root.crt
+private_key      = $dir/private/root.key
+crlnumber        = $dir/crlnumber
+rand_serial      = yes
+unique_subject   = no
+default_md       = $ENV::CA_MD
+default_days     = 1826
+default_crl_days = 365
+policy           = policy_ca
+copy_extensions  = none
+email_in_dn      = no
+crl_extensions   = crl_ext
+
+[policy_ca]
+organizationName = supplied
+commonName       = supplied
+
+[req]
+distinguished_name = req_dn
+
+[req_dn]
+
+[v3_root]
+basicConstraints     = critical, CA:true
+keyUsage             = critical, keyCertSign, cRLSign
+subjectKeyIdentifier = hash
+
+# pathlen:0 = can sign leaf certificates but not other CAs
+[v3_issuing]
+basicConstraints       = critical, CA:true, pathlen:0
+keyUsage               = critical, keyCertSign, cRLSign
+subjectKeyIdentifier   = hash
+authorityKeyIdentifier = keyid:always
+crlDistributionPoints  = URI:http://nginx/crl/${ENV::PROFILE}-root.crl
+
+[crl_ext]
+authorityKeyIdentifier = keyid:always
